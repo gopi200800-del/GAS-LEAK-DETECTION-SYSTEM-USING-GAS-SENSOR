@@ -1,10 +1,10 @@
 # GAS-LEAK-DETECTION-SYSTEM-USING-GAS-SENSOR
 
 ## Aim:
-	To measure the air quality using Gas Sensor  MQ-2 with Arduino UNO Board/ESP-32 using Tinker CAD.
+To measure the air quality using Gas Sensor  MQ-2 with Arduino UNO Board/ESP-32 using Tinker CAD.
 
 ## Hardware / Software Tools required:
-	PC/ Laptop with Internet connection
+PC/ Laptop with Internet connection
   Tinker CAD tool (Online)
 	Arduino UNO Board/ESP-32
   Gas sensor (MQ-2)
@@ -13,6 +13,7 @@
 
  
 
+<img width="1436" height="726" alt="image" src="https://github.com/user-attachments/assets/fed19c04-f974-43fe-91c4-da98cb07fd99" />
 
 
 
@@ -57,10 +58,53 @@ Step 7: Save Your Work
 •	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 
 ## Program:
+```
+#include <LiquidCrystal.h>
+// initialize the library with the numbers of the interface pins
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+void setup() {
+  Serial.begin(9600);
+  // set up the LCD's number of columns and rows:
+  lcd.begin(16, 2);
+  pinMode(13,OUTPUT);
+  pinMode(7,OUTPUT);
+  pinMode(6,OUTPUT);
+}
+void loop() {
+  int gas_data;
+  gas_data = analogRead(A0);
+  lcd.setCursor(00,00);
+  lcd.print("Gas :");
+  lcd.setCursor(6,00);
+  lcd.print(gas_data);
+  if(gas_data > 800){
+  	digitalWrite(13,HIGH);
+    delay(100);
+    digitalWrite(13,LOW);
+    lcd.setCursor(00,1);
+    lcd.print("DANGER");
+  }else if(gas_data > 350){
+    digitalWrite(6,LOW);
+  	delay(100);
+    digitalWrite(6,HIGH);
+    lcd.setCursor(00,1);
+    lcd.print("WARNING");
+  }else {
+    digitalWrite(7,HIGH);
+    lcd.setCursor(00,1);
+    lcd.print("SAFE");
+  }
+  Serial.println(gas_data);
+  delay(100);
+  lcd.clear();
+}
 
+```
 ## Output:
 
-   
+   <img width="1273" height="622" alt="image" src="https://github.com/user-attachments/assets/9d3765ad-106f-4aa7-b4d5-8a73c2cf901a" />
+
+
 
 ## Result:
-
+The quality of air is measured using Gas Sensor MQ-2 with Arduino UNO Board/ESP-32 using Tinker CAD Verified Successfully
